@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "387869170654",
+    "firebase_url": "https://amjadhossen21-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "amjadhossen21",
+    "storage_bucket": "amjadhossen21.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:387869170654:android:5128c2afb7e47ab30f5b4f",
+        "android_client_info": {
+          "package_name": "com.dalazu.docconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2-E1cVe2xC5rqP_K-qJnhGNEXn43M4Ek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
