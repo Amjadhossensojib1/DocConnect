@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -12,9 +13,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.dalazu.docconnect.R;
 import com.dalazu.docconnect.model.Doctor;
 import com.dalazu.docconnect.utils.DoctorAdapter;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 public class FavoriteFragment extends Fragment {
@@ -22,6 +27,7 @@ public class FavoriteFragment extends Fragment {
     private RecyclerView recyclerView;
     private DoctorAdapter adapter;
     private ArrayList<Doctor> favoriteDoctors;
+    private DatabaseReference reference;
 
     public FavoriteFragment() {}
 
@@ -34,21 +40,41 @@ public class FavoriteFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
         favoriteDoctors = new ArrayList<>();
-
-//        loadFavoriteDoctors(favoriteDoctors);
-
-
+        adapter = new DoctorAdapter(getContext(), favoriteDoctors);
         recyclerView.setAdapter(adapter);
+
+        reference = FirebaseDatabase.getInstance().getReference("doctor");
+        loadFavoriteDoctors();
 
         return view;
     }
 
     private void loadFavoriteDoctors() {
-//        Set<String> favoriteIds = FavoriteSharedPreference.getAllFavorites(getContext());
-//        for (Doctors doctors : allDoctors) {
-//            if (favoriteIds.contains(doctors.getId())) {
-//                favoriteDoctors.add(doctors);
-//            }
-//        }
+        Set<String> favoriteIds = FavoriteSharedPreference.getAllFavorites(getContext());
+        if (favoriteIds == null || favoriteIds.isEmpty()) {
+            favoriteDoctors.clear();
+            adapter.notifyDataSetChanged();
+            return;
+        }
+
+        reference.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                favoriteDoctors.clear();
+                for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
+                    Doctor doctor = dataSnapshot.getValue(Doctor.class);
+                    if (doctor != null) {
+                        doctor.setId(dataSnapshot.getKey());
+                        if (favoriteIds.contains(doctor.getId())) {
+                            favoriteDoctors.add(doctor);
+                        }
+                    }
+                }
+                adapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        });
     }
 }

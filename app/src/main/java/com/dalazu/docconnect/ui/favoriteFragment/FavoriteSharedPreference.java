@@ -11,16 +11,12 @@ public class FavoriteSharedPreference {
 
     public static void addFavorite(Context context, String doctorId) {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putBoolean(doctorId, true);
-        editor.apply();
+        prefs.edit().putBoolean(doctorId, true).apply();
     }
 
     public static void removeFavorite(Context context, String doctorId) {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.remove(doctorId);
-        editor.apply();
+        prefs.edit().remove(doctorId).apply();
     }
 
     public static boolean isFavorite(Context context, String doctorId) {
@@ -32,5 +28,4 @@ public class FavoriteSharedPreference {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         return prefs.getAll().keySet();
     }
-
 }
